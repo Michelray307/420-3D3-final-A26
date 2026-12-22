@@ -20,18 +20,18 @@ registre = RegistreVentes()
 
 
 # ── Données : ventes ───────────────────────────────────────
-registre.enregistrer("Alice",  59.99, "Jeux vidéo")
-registre.enregistrer("Alice",  24.50, "Cartes à collectionner")
-registre.enregistrer("Alice", 119.00, "Jeux vidéo")
-registre.enregistrer("Bob",    89.99, "Jeux vidéo")
-registre.enregistrer("Bob",    34.25, "Jeux de société")
-registre.enregistrer("Carol",  44.00, "Jeux de société")
-registre.enregistrer("Carol",  12.75, "Cartes à collectionner")
-registre.enregistrer("David",  79.99, "Jeux vidéo")
-registre.enregistrer("David",  19.99, "Cartes à collectionner")
-registre.enregistrer("Emma",   64.50, "Jeux de société")
-registre.enregistrer("Emma",   29.99, "Jeux vidéo")
-registre.enregistrer("Félix",  15.00, "Cartes à collectionner")
+RegistreVentes().enregistrer("Alice",  59.99, "Jeux vidéo")
+RegistreVentes().enregistrer("Alice",  24.50, "Cartes à collectionner")
+RegistreVentes().enregistrer("Alice", 119.00, "Jeux vidéo")
+RegistreVentes().enregistrer("Bob",    89.99, "Jeux vidéo")
+RegistreVentes().enregistrer("Bob",    34.25, "Jeux de société")
+RegistreVentes().enregistrer("Carol",  44.00, "Jeux de société")
+RegistreVentes().enregistrer("Carol",  12.75, "Cartes à collectionner")
+RegistreVentes().enregistrer("David",  79.99, "Jeux vidéo")
+RegistreVentes().enregistrer("David",  19.99, "Cartes à collectionner")
+RegistreVentes().enregistrer("Emma",   64.50, "Jeux de société")
+RegistreVentes().enregistrer("Emma",   29.99, "Jeux vidéo")
+RegistreVentes().enregistrer("Félix",  15.00, "Cartes à collectionner")
 
 
 # ── Données : hiérarchie ───────────────────────────────────

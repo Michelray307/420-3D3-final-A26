@@ -129,16 +129,6 @@ class RegistreVentes:
 
 
 
-def enregistrer_vente(employe_nom: str, montant: float, categorie: str) -> None:
-    RegistreVentes().enregistrer(employe_nom, montant, categorie)
-
-
-def total_par_categorie() -> dict[str, float]:
-    return RegistreVentes().total_par_categorie()
-
-
-def historique() -> list[dict]:
-    return RegistreVentes().historique()
 
 
 # ============================================================
@@ -219,11 +209,11 @@ class Compagnie(Composite):
 
 if __name__ == "__main__":
     # Ventes
-    enregistrer_vente("Alice", 59.99, "Jeux vidéo")
-    enregistrer_vente("Alice", 24.50, "Cartes à collectionner")
-    enregistrer_vente("Bob",   89.99, "Jeux vidéo")
-    enregistrer_vente("Carol", 44.00, "Jeux de société")
-    enregistrer_vente("Carol", 12.75, "Cartes à collectionner")
+    RegistreVentes().enregistrer("Alice", 59.99, "Jeux vidéo")
+    RegistreVentes().enregistrer("Alice", 24.50, "Cartes à collectionner")
+    RegistreVentes().enregistrer("Bob",   89.99, "Jeux vidéo")
+    RegistreVentes().enregistrer("Carol", 44.00, "Jeux de société")
+    RegistreVentes().enregistrer("Carol", 12.75, "Cartes à collectionner")
 
     # Employés
     alice = Employe("Alice")
@@ -251,4 +241,4 @@ if __name__ == "__main__":
     print()
     print(f"Ventes totales : {gamezone.ventes_totales():.2f} $")
     print(f"Nombre de transactions : {gamezone.nombre_transactions()}")
-    print(f"Totaux par catégorie : {total_par_categorie()}")
+    print(f"Totaux par catégorie : {RegistreVentes().total_par_categorie()}")
