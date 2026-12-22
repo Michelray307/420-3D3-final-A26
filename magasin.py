@@ -52,6 +52,7 @@ class Composite(ComposantVentes):
 
     @property
     def enfants(self) -> tuple[ComposantVentes, ...]:
+        """Vue immuable des composants enfants."""
         return tuple(self._enfants)
 
     def ajouter(self, enfant: ComposantVentes) -> None:
@@ -125,6 +126,14 @@ class RegistreVentes:
         """Efface toutes les ventes enregistrées."""
         self._ventes.clear()
 
+    def ventes_par_employe(self, employe_nom: str) -> list[dict]:
+        """Retourne la liste des ventes effectuées par un employé donné."""
+        return [vente for vente in self._ventes if vente["employe"] == employe_nom]
+
+    def transactions_par_employe(self, employe_nom: str) -> int:
+        """Retourne le nombre de transactions effectuées par un employé donné."""
+        return sum(1 for vente in self._ventes if vente["employe"] == employe_nom)
+
 
 
 
@@ -138,25 +147,18 @@ class RegistreVentes:
 class Employe(Feuille):
     def __init__(self, nom: str, registre: RegistreVentes | None = None):
         self._nom = nom
-        self._registre = registre or RegistreVentes()
+        self._registre = registre if registre is not None else RegistreVentes()
 
     @property
     def nom(self) -> str:
         return self._nom
 
     def ventes_totales(self) -> float:
-        return sum(
-            vente["montant"]
-            for vente in self._registre._ventes
-            if vente["employe"] == self._nom
-        )
+        ventes = self._registre.ventes_par_employe(self._nom)
+        return sum((vente["montant"] for vente in ventes), 0.0)
 
     def nombre_transactions(self) -> int:
-        return sum(
-            1
-            for vente in self._registre._ventes
-            if vente["employe"] == self._nom
-        )
+        return self._registre.transactions_par_employe(self._nom)
 
     def afficher(self, indent: int = 0) -> None:
         prefix = "  " * indent

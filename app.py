@@ -17,37 +17,38 @@ from magasin import (Employe, Succursale, Region, Compagnie,
 
 app = Flask(__name__)
 registre = RegistreVentes()
+registre.vider()
 
 
 # ── Données : ventes ───────────────────────────────────────
-RegistreVentes().enregistrer("Alice",  59.99, "Jeux vidéo")
-RegistreVentes().enregistrer("Alice",  24.50, "Cartes à collectionner")
-RegistreVentes().enregistrer("Alice", 119.00, "Jeux vidéo")
-RegistreVentes().enregistrer("Bob",    89.99, "Jeux vidéo")
-RegistreVentes().enregistrer("Bob",    34.25, "Jeux de société")
-RegistreVentes().enregistrer("Carol",  44.00, "Jeux de société")
-RegistreVentes().enregistrer("Carol",  12.75, "Cartes à collectionner")
-RegistreVentes().enregistrer("David",  79.99, "Jeux vidéo")
-RegistreVentes().enregistrer("David",  19.99, "Cartes à collectionner")
-RegistreVentes().enregistrer("Emma",   64.50, "Jeux de société")
-RegistreVentes().enregistrer("Emma",   29.99, "Jeux vidéo")
-RegistreVentes().enregistrer("Félix",  15.00, "Cartes à collectionner")
+registre.enregistrer("Alice",  59.99, "Jeux vidéo")
+registre.enregistrer("Alice",  24.50, "Cartes à collectionner")
+registre.enregistrer("Alice", 119.00, "Jeux vidéo")
+registre.enregistrer("Bob",    89.99, "Jeux vidéo")
+registre.enregistrer("Bob",    34.25, "Jeux de société")
+registre.enregistrer("Carol",  44.00, "Jeux de société")
+registre.enregistrer("Carol",  12.75, "Cartes à collectionner")
+registre.enregistrer("David",  79.99, "Jeux vidéo")
+registre.enregistrer("David",  19.99, "Cartes à collectionner")
+registre.enregistrer("Emma",   64.50, "Jeux de société")
+registre.enregistrer("Emma",   29.99, "Jeux vidéo")
+registre.enregistrer("Félix",  15.00, "Cartes à collectionner")
 
 
 # ── Données : hiérarchie ───────────────────────────────────
 montreal = Succursale("Montréal-Centre")
-montreal.ajouter(Employe("Alice"))
-montreal.ajouter(Employe("Bob"))
+montreal.ajouter(Employe("Alice", registre))
+montreal.ajouter(Employe("Bob", registre))
 
 laval = Succursale("Laval")
-laval.ajouter(Employe("Carol"))
+laval.ajouter(Employe("Carol", registre))
 
 quebec_ville = Succursale("Québec-Ville")
-quebec_ville.ajouter(Employe("David"))
+quebec_ville.ajouter(Employe("David", registre))
 
 ottawa = Succursale("Ottawa")
-ottawa.ajouter(Employe("Emma"))
-ottawa.ajouter(Employe("Félix"))
+ottawa.ajouter(Employe("Emma", registre))
+ottawa.ajouter(Employe("Félix", registre))
 
 region_quebec = Region("Québec")
 region_quebec.ajouter(montreal)
